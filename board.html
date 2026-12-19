@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak Reflex leaderboard</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="board">
+<header>
+  <div>
+    <p class="kicker">Peak Reflex</p>
+    <h1>Today's leaderboard</h1>
+  </div>
+  <p id="b-count" class="lead"></p>
+</header>
+<div class="cols">
+  <ol id="b-rows" class="rows"></ol>
+  <div class="side">
+    <div class="box"><h2>Latest run</h2><p id="b-last" class="val">-</p><p id="b-last-d" class="lead"></p></div>
+    <div class="box"><h2>All-time best</h2><p id="b-best" class="val">-</p><p id="b-best-d" class="lead"></p></div>
+  </div>
+</div>
+<script src="src/scoring.js"></script>
+<script src="src/store.js"></script>
+<script src="src/board.js"></script>
+</body>
+</html>

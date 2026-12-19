@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peak Reflex</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="game">
+<canvas id="arena" aria-label="Game arena"></canvas>
+
+<section id="attract" class="screen">
+  <div class="brand">
+    <p class="kicker">60-second skill check</p>
+    <h1>PEAK REFLEX</h1>
+    <p class="lead">Three drills. One score. How high can you climb?</p>
+    <ol class="drills">
+      <li><b>Flick</b><span>Snap to each target</span></li>
+      <li><b>Track</b><span>Stay locked on</span></li>
+      <li><b>Snap call</b><span>Hit threats, spare allies</span></li>
+    </ol>
+    <button id="start" class="cta" type="button">CLICK TO PLAY</button>
+    <p class="fine">Mouse only. No sign-up.</p>
+  </div>
+  <aside class="today">
+    <h2>Today's top 5</h2>
+    <ol id="top5" class="rows"></ol>
+  </aside>
+</section>
+
+<section id="results" class="screen" hidden>
+  <div class="panel">
+    <p class="kicker">Run complete</p>
+    <p id="r-score" class="bigscore">0</p>
+    <p id="r-tier" class="tier"></p>
+    <p id="r-next" class="lead"></p>
+    <div class="cards">
+      <div class="card"><h3>Flick</h3><p id="r-flick" class="num">0</p><p id="r-flick-d" class="detail"></p></div>
+      <div class="card"><h3>Track</h3><p id="r-track" class="num">0</p><p id="r-track-d" class="detail"></p></div>
+      <div class="card"><h3>Snap call</h3><p id="r-snap" class="num">0</p><p id="r-snap-d" class="detail"></p></div>
+    </div>
+    <p id="r-rank" class="rank"></p>
+    <div class="actions">
+      <button id="save" class="cta" type="button">SAVE MY SCORE</button>
+      <button id="skip" class="ghost" type="button">Skip</button>
+    </div>
+  </div>
+</section>
+
+<section id="tagscreen" class="screen" hidden>
+  <div class="panel">
+    <p class="kicker">Enter your tag</p>
+    <div id="slots" class="slots" aria-live="polite"><span></span><span></span><span></span></div>
+    <div id="keys" class="keys"></div>
+    <div class="actions">
+      <button id="tag-del" class="ghost" type="button">Delete</button>
+      <button id="tag-ok" class="cta" type="button" disabled>DONE</button>
+    </div>
+  </div>
+</section>
+
+<section id="saved" class="screen" hidden>
+  <div class="panel">
+    <p class="kicker">Saved</p>
+    <p id="s-line" class="bigscore"></p>
+    <p id="s-rank" class="tier"></p>
+    <p class="lead">Next player, step up.</p>
+  </div>
+</section>
+
+<section id="operator" class="screen" hidden>
+  <div class="panel wide">
+    <p class="kicker">Operator menu</p>
+    <p id="op-counts" class="lead"></p>
+    <div class="opgrid">
+      <button id="op-full" class="ghost" type="button">Toggle fullscreen</button>
+      <button id="op-sound" class="ghost" type="button"></button>
+      <button id="op-len" class="ghost" type="button"></button>
+      <button id="op-board" class="ghost" type="button">Open leaderboard screen</button>
+      <button id="op-csv" class="ghost" type="button">Export scores as CSV</button>
+      <button id="op-day" class="ghost danger" type="button">Clear today's scores</button>
+      <button id="op-all" class="ghost danger" type="button">Clear all scores</button>
+      <button id="op-close" class="cta" type="button">CLOSE</button>
+    </div>
+    <textarea id="op-out" class="out" readonly hidden aria-label="Exported scores"></textarea>
+    <p class="fine">Open this menu with Ctrl+Shift+O, or five quick clicks in the top-left corner of the start screen.</p>
+  </div>
+</section>
+
+<button id="corner" type="button" aria-label="Operator menu hot corner"></button>
+
+<script src="src/scoring.js"></script>
+<script src="src/store.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>

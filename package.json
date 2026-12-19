@@ -1,0 +1,11 @@
+{
+  "name": "peak-reflex",
+  "version": "0.1.0",
+  "description": "A 60-second, mouse-only skill check for event booths, with a local leaderboard.",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "start": "python -m http.server 8080"
+  }
+}
